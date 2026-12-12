@@ -1,0 +1,36 @@
+baseline:
+  strategies: [dense, int2, int4, adaptive, layer, modality, keys2, values2]
+  eval_examples: 4
+  repeats: 2
+head-group-64:
+  strategies: [dense, int2, int4]
+  group_size: 64
+  eval_examples: 4
+  repeats: 2
+head-group-128:
+  strategies: [dense, int2, int4]
+  group_size: 128
+  eval_examples: 4
+  repeats: 2
+symmetric:
+  strategies: [dense, int2, int4]
+  symmetric: true
+  eval_examples: 4
+  repeats: 2
+residual:
+  strategies: [dense, int2, int4, adaptive]
+  residual: 4
+  target_token_counts: [14, 49, 0]
+  budget_bytes: 13000
+  eval_examples: 4
+  repeats: 2
+larger-context:
+  strategies: [dense, int2, int4]
+  synthetic_text_tokens: 44
+  eval_examples: 4
+  repeats: 2
+larger-budget:
+  strategies: [random, adaptive]
+  budget_bytes: 10700
+  eval_examples: 4
+  repeats: 2

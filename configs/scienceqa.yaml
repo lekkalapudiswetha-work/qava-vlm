@@ -13,7 +13,7 @@ symmetric: false
 residual: 0
 target_token_counts: [280, 84, 7]
 target_prompt_tokens: 364
-budget_bytes: 4430000
+budget_bytes: 9200000
 calibration_examples: 20
 calibration_tokens: 8
 eval_examples: 64

@@ -1,0 +1,23 @@
+tiny: false
+model: Qwen/Qwen3-VL-2B-Instruct
+model_revision: 89644892e4d85e24eaac8bacfd4f463576704203
+dataset: scienceqa
+dataset_streaming: false
+dataset_revision: f18b0a70359ebfb41f658fd564208d0355b013f4
+device: cpu
+dtype: bfloat16
+seed: 42
+threads: 3
+max_image_pixels: 24576
+group_size: 64
+symmetric: false
+residual: 0
+target_token_counts: [150, 40, 2]
+target_prompt_tokens: 190
+budget_bytes: 5000000
+calibration_examples: 2
+calibration_tokens: 3
+eval_examples: 4
+new_tokens: 3
+repeats: 2
+warmups: 1

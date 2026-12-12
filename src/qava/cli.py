@@ -109,12 +109,20 @@ def benchmark(config, model, encoder, device, strategies, adapters, output):
         policy, budget = make_policy(strategy, layout, config, calibration)
         run(strategy, model, policy, budget, dense=strategy == "dense")
 
+    tuned = None
     for item in adapters:
         name, checkpoint = item.split("=", maxsplit=1)
         if name in result["experiments"]:
             raise ValueError(f"Duplicate strategy {name}")
         directory = Path(checkpoint)
-        tuned = PeftModel.from_pretrained(model, directory / "adapter").eval()
+        if tuned is None:
+            tuned = PeftModel.from_pretrained(
+                model, directory / "adapter", adapter_name=name
+            )
+        else:
+            tuned.load_adapter(directory / "adapter", adapter_name=name)
+        tuned.set_adapter(name)
+        tuned.eval()
         vision = directory / "vision.safetensors"
         if vision.exists():
             from safetensors.torch import load_file
@@ -126,7 +134,6 @@ def benchmark(config, model, encoder, device, strategies, adapters, output):
             model.model.visual.load_state_dict(load_file(vision))
         policy, budget = make_policy("adaptive", layout, config, calibration)
         run(name, tuned, policy, budget)
-        tuned.unload()
         if vision.exists():
             model.model.visual.load_state_dict(base_vision)
 

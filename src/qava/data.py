@@ -1,6 +1,7 @@
 """Deterministic synthetic samples and an image-only ScienceQA adapter."""
 
 from dataclasses import dataclass
+from io import BytesIO
 from itertools import islice
 
 import torch
@@ -45,12 +46,43 @@ def samples(config, split, limit):
         "validation": "validation",
         "test": "test",
     }[split]
-    data = load_dataset(
-        "derek-thomas/ScienceQA",
-        split=datasets_split,
-        streaming=True,
-        revision=config.get("dataset_revision"),
-    )
+    repo = "derek-thomas/ScienceQA"
+    revision = config.get("dataset_revision")
+    if config.get("dataset_streaming", True):
+        data = load_dataset(
+            repo, split=datasets_split, streaming=True, revision=revision
+        )
+    else:
+        from huggingface_hub import HfApi, hf_hub_download
+        from pyarrow.parquet import ParquetFile
+
+        paths = HfApi().list_repo_files(repo, repo_type="dataset", revision=revision)
+        shards = sorted(
+            p
+            for p in paths
+            if p.startswith(f"data/{datasets_split}-") and p.endswith(".parquet")
+        )
+        if not shards:
+            raise ValueError(f"No ScienceQA shards found for {datasets_split}")
+
+        def records():
+            for shard in shards:
+                path = hf_hub_download(
+                    repo, shard, repo_type="dataset", revision=revision
+                )
+                for batch in ParquetFile(path).iter_batches(
+                    batch_size=64,
+                    columns=["image", "question", "choices", "answer"],
+                ):
+                    for row in batch.to_pylist():
+                        image = row["image"]
+                        if image is not None:
+                            row["image"] = Image.open(BytesIO(image["bytes"])).convert(
+                                "RGB"
+                            )
+                        yield row
+
+        data = records()
     seed = config.get("seed", 42)
     candidates = (
         Example(

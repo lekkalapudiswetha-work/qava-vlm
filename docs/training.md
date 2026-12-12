@@ -10,7 +10,7 @@ On a compatible CUDA host, install the locked dependencies and replace the PyTor
 
 ```sh
 uv sync --locked
-uv pip install --reinstall --no-deps --index-url https://download.pytorch.org/whl/cu126 \
+uv pip install --torch-backend cu126 --reinstall-package torch --reinstall-package torchvision \
   'torch==2.8.0' 'torchvision==0.23.0'
 . .venv/bin/activate
 python -c 'import torch; print(torch.__version__, torch.cuda.is_available())'
@@ -25,3 +25,5 @@ qava benchmark --config configs/scienceqa.yaml --out runs/scienceqa-eval.json \
 Use the activated environment for those commands. An ordinary `uv run` can synchronize the project back to the CPU lock.
 
 Append `--resume runs/scienceqa-qat/epoch-1` to a matching training command. Resume is at an epoch boundary and requires the same policy, training settings and world size. Accelerate persists optimizer, scheduler, scaler and per-rank RNG state. Checkpoints save adapters and policy, with vision state only when enabled.
+
+For a two-process CPU smoke run, supply the tiny YAML config and a policy produced with that config. The launcher uses a single-node loopback rendezvous. Set `QAVA_PORT` to use a different local port.

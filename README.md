@@ -65,6 +65,7 @@ uv run python scripts/run_ablations.py --config configs/cpu.yaml \
 | Native Qwen3-VL cache integration | Tested on the tiny model and exercised with pretrained 2B inference |
 | Random, sensitivity-aware, layer/head and modality-aware precision | Measured in tiny-model experiments |
 | Ordinary and QAT LoRA, adapter checkpoints and resume | Tested in tiny supervised training |
+| Two-process CPU DDP with Accelerate and torchrun | Completed on the tiny model |
 | Pretrained LoRA comparison and larger checkpoints | Pending GPU experiments |
 | CUDA peak memory and multi-GPU scaling | Blocked by hardware |
 | Fused low-bit kernels, dynamic precision, distillation, external cache baseline and more datasets | Planned |

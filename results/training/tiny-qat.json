@@ -1,0 +1,89 @@
+{
+  "config": {
+    "tiny": true,
+    "seed": 42,
+    "device": "cpu",
+    "dtype": "float32",
+    "threads": 2,
+    "synthetic_text_tokens": 12,
+    "group_size": 32,
+    "symmetric": false,
+    "target_token_counts": [
+      15,
+      49,
+      3
+    ],
+    "target_prompt_tokens": 64,
+    "budget_bytes": 9200,
+    "residual": 0,
+    "calibration_examples": 6,
+    "calibration_tokens": 4,
+    "eval_examples": 8,
+    "new_tokens": 4,
+    "repeats": 3,
+    "warmups": 1,
+    "rank": 4,
+    "alpha": 8,
+    "dropout": 0.0,
+    "learning_rate": 0.005,
+    "epochs": 2,
+    "batch_size": 2,
+    "accumulation": 2,
+    "warmup": 0,
+    "gradient_clip": 1.0,
+    "train_examples": 20,
+    "validation_examples": 8,
+    "mixed_precision": "no",
+    "gradient_checkpointing": true,
+    "model": "Qwen/Qwen3-VL-2B-Instruct"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 4.2698894262313845,
+      "validation_loss": 3.339691400527954,
+      "max_gradient_norm": 3.556915283203125
+    },
+    {
+      "epoch": 2,
+      "train_loss": 3.1049450635910034,
+      "validation_loss": 2.922967255115509,
+      "max_gradient_norm": 2.480288028717041
+    }
+  ],
+  "world_size": 1,
+  "trainable_parameters": 7168,
+  "qat": true,
+  "train_ids": [
+    "synthetic-0",
+    "synthetic-1",
+    "synthetic-2",
+    "synthetic-3",
+    "synthetic-4",
+    "synthetic-5",
+    "synthetic-6",
+    "synthetic-7",
+    "synthetic-8",
+    "synthetic-9",
+    "synthetic-10",
+    "synthetic-11",
+    "synthetic-12",
+    "synthetic-13",
+    "synthetic-14",
+    "synthetic-15",
+    "synthetic-16",
+    "synthetic-17",
+    "synthetic-18",
+    "synthetic-19"
+  ],
+  "validation_ids": [
+    "synthetic-2000",
+    "synthetic-2001",
+    "synthetic-2002",
+    "synthetic-2003",
+    "synthetic-2004",
+    "synthetic-2005",
+    "synthetic-2006",
+    "synthetic-2007"
+  ]
+}

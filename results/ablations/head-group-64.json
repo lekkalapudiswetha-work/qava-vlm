@@ -1,0 +1,1046 @@
+{
+  "config": {
+    "tiny": true,
+    "seed": 42,
+    "device": "cpu",
+    "dtype": "float32",
+    "threads": 2,
+    "synthetic_text_tokens": 12,
+    "group_size": 64,
+    "symmetric": false,
+    "target_token_counts": [
+      15,
+      49,
+      3
+    ],
+    "target_prompt_tokens": 64,
+    "budget_bytes": 9200,
+    "residual": 0,
+    "calibration_examples": 6,
+    "calibration_tokens": 4,
+    "eval_examples": 4,
+    "new_tokens": 4,
+    "repeats": 2,
+    "warmups": 1,
+    "rank": 4,
+    "alpha": 8,
+    "dropout": 0.0,
+    "learning_rate": 0.005,
+    "epochs": 2,
+    "batch_size": 2,
+    "accumulation": 2,
+    "warmup": 0,
+    "gradient_clip": 1.0,
+    "train_examples": 20,
+    "validation_examples": 8,
+    "mixed_precision": "no",
+    "gradient_checkpointing": true,
+    "model": "Qwen/Qwen3-VL-2B-Instruct"
+  },
+  "platform": "macOS-15.6-arm64-arm-64bit",
+  "torch": "2.8.0",
+  "transformers": "4.57.6",
+  "calibration_ids": [],
+  "sensitivity": [],
+  "experiments": {
+    "dense": {
+      "layout": {
+        "layers": 2,
+        "query_heads": 4,
+        "kv_heads": 2,
+        "head_dim": 32,
+        "element_bytes": 4
+      },
+      "mode": "synthetic_random_weight",
+      "samples": 4,
+      "policy": [
+        [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      ],
+      "trials": [
+        {
+          "example": "synthetic-3000",
+          "trial": 0,
+          "prediction": 1,
+          "target": 0,
+          "correct": false,
+          "prompt_tokens": 64,
+          "visual_tokens": 49,
+          "cache_tokens": 67,
+          "generated_tokens": 4,
+          "storage": {
+            "dense": 68608
+          },
+          "cache_bytes": 68608,
+          "metadata_bytes": 0,
+          "dense_theoretical_bytes": 68608,
+          "compression_ratio": 1.0,
+          "effective_bits": 32.0,
+          "budget_satisfied_measured": false,
+          "gpu_model_and_input_baseline_allocated_bytes": null,
+          "gpu_peak_allocated_bytes": null,
+          "gpu_peak_reserved_bytes": null,
+          "prefill_seconds": 0.003476542013231665,
+          "ttft_seconds": 0.003481334017124027,
+          "decode_seconds_per_token": 0.001720416999887675,
+          "inference_seconds": 0.008646958973258734,
+          "tokens_per_second": 462.59037568817575
+        },
+        {
+          "example": "synthetic-3000",
+          "trial": 1,
+          "prediction": 1,
+          "target": 0,
+          "correct": false,
+          "prompt_tokens": 64,
+          "visual_tokens": 49,
+          "cache_tokens": 67,
+          "generated_tokens": 4,
+          "storage": {
+            "dense": 68608
+          },
+          "cache_bytes": 68608,
+          "metadata_bytes": 0,
+          "dense_theoretical_bytes": 68608,
+          "compression_ratio": 1.0,
+          "effective_bits": 32.0,
+          "budget_satisfied_measured": false,
+          "gpu_model_and_input_baseline_allocated_bytes": null,
+          "gpu_peak_allocated_bytes": null,
+          "gpu_peak_reserved_bytes": null,
+          "prefill_seconds": 0.0029792089480906725,
+          "ttft_seconds": 0.00298341695452109,
+          "decode_seconds_per_token": 0.0013369859855932493,
+          "inference_seconds": 0.006997916963882744,
+          "tokens_per_second": 571.5986658093509
+        },
+        {
+          "example": "synthetic-3001",
+          "trial": 0,
+          "prediction": 0,
+          "target": 1,
+          "correct": false,
+          "prompt_tokens": 64,
+          "visual_tokens": 49,
+          "cache_tokens": 67,
+          "generated_tokens": 4,
+          "storage": {
+            "dense": 68608
+          },
+          "cache_bytes": 68608,
+          "metadata_bytes": 0,
+          "dense_theoretical_bytes": 68608,
+          "compression_ratio": 1.0,
+          "effective_bits": 32.0,
+          "budget_satisfied_measured": false,
+          "gpu_model_and_input_baseline_allocated_bytes": null,
+          "gpu_peak_allocated_bytes": null,
+          "gpu_peak_reserved_bytes": null,
+          "prefill_seconds": 0.0031636250205338,
+          "ttft_seconds": 0.0031682500266470015,
+          "decode_seconds_per_token": 0.0016091806658854086,
+          "inference_seconds": 0.007999958994332701,
+          "tokens_per_second": 500.0025628673427
+        },
+        {
+          "example": "synthetic-3001",
+          "trial": 1,
+          "prediction": 0,
+          "target": 1,
+          "correct": false,
+          "prompt_tokens": 64,
+          "visual_tokens": 49,
+          "cache_tokens": 67,
+          "generated_tokens": 4,
+          "storage": {
+            "dense": 68608
+          },
+          "cache_bytes": 68608,
+          "metadata_bytes": 0,
+          "dense_theoretical_bytes": 68608,
+          "compression_ratio": 1.0,
+          "effective_bits": 32.0,
+          "budget_satisfied_measured": false,
+          "gpu_model_and_input_baseline_allocated_bytes": null,
+          "gpu_peak_allocated_bytes": null,
+          "gpu_peak_reserved_bytes": null,
+          "prefill_seconds": 0.003075125045143068,
+          "ttft_seconds": 0.0030792910256423056,
+          "decode_seconds_per_token": 0.001311541690180699,
+          "inference_seconds": 0.007017750001978129,
+          "tokens_per_second": 569.9832565811691
+        },
+        {
+          "example": "synthetic-3002",
+          "trial": 0,
+          "prediction": 1,
+          "target": 0,
+          "correct": false,
+          "prompt_tokens": 64,
+          "visual_tokens": 49,
+          "cache_tokens": 67,
+          "generated_tokens": 4,
+          "storage": {
+            "dense": 68608
+          },
+          "cache_bytes": 68608,
+          "metadata_bytes": 0,
+          "dense_theoretical_bytes": 68608,
+          "compression_ratio": 1.0,
+          "effective_bits": 32.0,
+          "budget_satisfied_measured": false,
+          "gpu_model_and_input_baseline_allocated_bytes": null,
+          "gpu_peak_allocated_bytes": null,
+          "gpu_peak_reserved_bytes": null,
+          "prefill_seconds": 0.003611417021602392,
+          "ttft_seconds": 0.003616834001149982,
+          "decode_seconds_per_token": 0.001753625343553722,
+          "inference_seconds": 0.008882125024683774,
+          "tokens_per_second": 450.34268138354764
+        },
+        {
+          "example": "synthetic-3002",
+          "trial": 1,
+          "prediction": 1,
+          "target": 0,
+          "correct": false,
+          "prompt_tokens": 64,
+          "visual_tokens": 49,
+          "cache_tokens": 67,
+          "generated_tokens": 4,
+          "storage": {
+            "dense": 68608
+          },
+          "cache_bytes": 68608,
+          "metadata_bytes": 0,
+          "dense_theoretical_bytes": 68608,
+          "compression_ratio": 1.0,
+          "effective_bits": 32.0,
+          "budget_satisfied_measured": false,
+          "gpu_model_and_input_baseline_allocated_bytes": null,
+          "gpu_peak_allocated_bytes": null,
+          "gpu_peak_reserved_bytes": null,
+          "prefill_seconds": 0.005883166973944753,
+          "ttft_seconds": 0.005889666965231299,
+          "decode_seconds_per_token": 0.002660167015468081,
+          "inference_seconds": 0.01387487497413531,
+          "tokens_per_second": 288.2908860408872
+        },
+        {
+          "example": "synthetic-3003",
+          "trial": 0,
+          "prediction": 0,
+          "target": 1,
+          "correct": false,
+          "prompt_tokens": 64,
+          "visual_tokens": 49,
+          "cache_tokens": 67,
+          "generated_tokens": 4,
+          "storage": {
+            "dense": 68608
+          },
+          "cache_bytes": 68608,
+          "metadata_bytes": 0,
+          "dense_theoretical_bytes": 68608,
+          "compression_ratio": 1.0,
+          "effective_bits": 32.0,
+          "budget_satisfied_measured": false,
+          "gpu_model_and_input_baseline_allocated_bytes": null,
+          "gpu_peak_allocated_bytes": null,
+          "gpu_peak_reserved_bytes": null,
+          "prefill_seconds": 0.006501167023088783,
+          "ttft_seconds": 0.00651829200796783,
+          "decode_seconds_per_token": 0.0018275556697820623,
+          "inference_seconds": 0.012012667022645473,
+          "tokens_per_second": 332.98184262158173
+        },
+        {
+          "example": "synthetic-3003",
+          "trial": 1,
+          "prediction": 0,
+          "target": 1,
+          "correct": false,
+          "prompt_tokens": 64,
+          "visual_tokens": 49,
+          "cache_tokens": 67,
+          "generated_tokens": 4,
+          "storage": {
+            "dense": 68608
+          },
+          "cache_bytes": 68608,
+          "metadata_bytes": 0,
+          "dense_theoretical_bytes": 68608,
+          "compression_ratio": 1.0,
+          "effective_bits": 32.0,
+          "budget_satisfied_measured": false,
+          "gpu_model_and_input_baseline_allocated_bytes": null,
+          "gpu_peak_allocated_bytes": null,
+          "gpu_peak_reserved_bytes": null,
+          "prefill_seconds": 0.003488957998342812,
+          "ttft_seconds": 0.0034991659922525287,
+          "decode_seconds_per_token": 0.0018359580038425822,
+          "inference_seconds": 0.009011125017423183,
+          "tokens_per_second": 443.8957391297894
+        }
+      ],
+      "allocation_budget": {}
+    },
+    "int2": {
+      "layout": {
+        "layers": 2,
+        "query_heads": 4,
+        "kv_heads": 2,
+        "head_dim": 32,
+        "element_bytes": 4
+      },
+      "mode": "synthetic_random_weight",
+      "samples": 4,
+      "policy": [
+        [
+          [
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ]
+          ],
+          [
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ]
+          ],
+          [
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ]
+          ]
+        ]
+      ],
+      "trials": [
+        {
+          "example": "synthetic-3000",
+          "trial": 0,
+          "prediction": 1,
+          "target": 0,
+          "correct": false,
+          "prompt_tokens": 64,
+          "visual_tokens": 49,
+          "cache_tokens": 67,
+          "generated_tokens": 4,
+          "storage": {
+            "allocation": 24,
+            "modality": 0,
+            "payload": 8576,
+            "scale": 2144,
+            "zero_point": 536
+          },
+          "cache_bytes": 11280,
+          "metadata_bytes": 2704,
+          "dense_theoretical_bytes": 68608,
+          "compression_ratio": 6.082269503546099,
+          "effective_bits": 5.2611940298507465,
+          "budget_satisfied_measured": false,
+          "gpu_model_and_input_baseline_allocated_bytes": null,
+          "gpu_peak_allocated_bytes": null,
+          "gpu_peak_reserved_bytes": null,
+          "prefill_seconds": 0.00851137499557808,
+          "ttft_seconds": 0.008518541988451034,
+          "decode_seconds_per_token": 0.004292472343270977,
+          "inference_seconds": 0.021401708014309406,
+          "tokens_per_second": 186.9009705826076
+        },
+        {
+          "example": "synthetic-3000",
+          "trial": 1,
+          "prediction": 1,
+          "target": 0,
+          "correct": false,
+          "prompt_tokens": 64,
+          "visual_tokens": 49,
+          "cache_tokens": 67,
+          "generated_tokens": 4,
+          "storage": {
+            "allocation": 24,
+            "modality": 0,
+            "payload": 8576,
+            "scale": 2144,
+            "zero_point": 536
+          },
+          "cache_bytes": 11280,
+          "metadata_bytes": 2704,
+          "dense_theoretical_bytes": 68608,
+          "compression_ratio": 6.082269503546099,
+          "effective_bits": 5.2611940298507465,
+          "budget_satisfied_measured": false,
+          "gpu_model_and_input_baseline_allocated_bytes": null,
+          "gpu_peak_allocated_bytes": null,
+          "gpu_peak_reserved_bytes": null,
+          "prefill_seconds": 0.00948654196690768,
+          "ttft_seconds": 0.00949495896929875,
+          "decode_seconds_per_token": 0.0033426666632294655,
+          "inference_seconds": 0.019528499979060143,
+          "tokens_per_second": 204.82884012029018
+        },
+        {
+          "example": "synthetic-3001",
+          "trial": 0,
+          "prediction": 0,
+          "target": 1,
+          "correct": false,
+          "prompt_tokens": 64,
+          "visual_tokens": 49,
+          "cache_tokens": 67,
+          "generated_tokens": 4,
+          "storage": {
+            "allocation": 24,
+            "modality": 0,
+            "payload": 8576,
+            "scale": 2144,
+            "zero_point": 536
+          },
+          "cache_bytes": 11280,
+          "metadata_bytes": 2704,
+          "dense_theoretical_bytes": 68608,
+          "compression_ratio": 6.082269503546099,
+          "effective_bits": 5.2611940298507465,
+          "budget_satisfied_measured": false,
+          "gpu_model_and_input_baseline_allocated_bytes": null,
+          "gpu_peak_allocated_bytes": null,
+          "gpu_peak_reserved_bytes": null,
+          "prefill_seconds": 0.010300334019120783,
+          "ttft_seconds": 0.010310875019058585,
+          "decode_seconds_per_token": 0.004214597322667639,
+          "inference_seconds": 0.02296291699167341,
+          "tokens_per_second": 174.1938971190133
+        },
+        {
+          "example": "synthetic-3001",
+          "trial": 1,
+          "prediction": 0,
+          "target": 1,
+          "correct": false,
+          "prompt_tokens": 64,
+          "visual_tokens": 49,
+          "cache_tokens": 67,
+          "generated_tokens": 4,
+          "storage": {
+            "allocation": 24,
+            "modality": 0,
+            "payload": 8576,
+            "scale": 2144,
+            "zero_point": 536
+          },
+          "cache_bytes": 11280,
+          "metadata_bytes": 2704,
+          "dense_theoretical_bytes": 68608,
+          "compression_ratio": 6.082269503546099,
+          "effective_bits": 5.2611940298507465,
+          "budget_satisfied_measured": false,
+          "gpu_model_and_input_baseline_allocated_bytes": null,
+          "gpu_peak_allocated_bytes": null,
+          "gpu_peak_reserved_bytes": null,
+          "prefill_seconds": 0.01048787496984005,
+          "ttft_seconds": 0.010497957991901785,
+          "decode_seconds_per_token": 0.003825763977753619,
+          "inference_seconds": 0.02198266697814688,
+          "tokens_per_second": 181.9615428817817
+        },
+        {
+          "example": "synthetic-3002",
+          "trial": 0,
+          "prediction": 1,
+          "target": 0,
+          "correct": false,
+          "prompt_tokens": 64,
+          "visual_tokens": 49,
+          "cache_tokens": 67,
+          "generated_tokens": 4,
+          "storage": {
+            "allocation": 24,
+            "modality": 0,
+            "payload": 8576,
+            "scale": 2144,
+            "zero_point": 536
+          },
+          "cache_bytes": 11280,
+          "metadata_bytes": 2704,
+          "dense_theoretical_bytes": 68608,
+          "compression_ratio": 6.082269503546099,
+          "effective_bits": 5.2611940298507465,
+          "budget_satisfied_measured": false,
+          "gpu_model_and_input_baseline_allocated_bytes": null,
+          "gpu_peak_allocated_bytes": null,
+          "gpu_peak_reserved_bytes": null,
+          "prefill_seconds": 0.011743167007807642,
+          "ttft_seconds": 0.011751041980460286,
+          "decode_seconds_per_token": 0.0028348329942673445,
+          "inference_seconds": 0.020260874996893108,
+          "tokens_per_second": 197.42483977682986
+        },
+        {
+          "example": "synthetic-3002",
+          "trial": 1,
+          "prediction": 1,
+          "target": 0,
+          "correct": false,
+          "prompt_tokens": 64,
+          "visual_tokens": 49,
+          "cache_tokens": 67,
+          "generated_tokens": 4,
+          "storage": {
+            "allocation": 24,
+            "modality": 0,
+            "payload": 8576,
+            "scale": 2144,
+            "zero_point": 536
+          },
+          "cache_bytes": 11280,
+          "metadata_bytes": 2704,
+          "dense_theoretical_bytes": 68608,
+          "compression_ratio": 6.082269503546099,
+          "effective_bits": 5.2611940298507465,
+          "budget_satisfied_measured": false,
+          "gpu_model_and_input_baseline_allocated_bytes": null,
+          "gpu_peak_allocated_bytes": null,
+          "gpu_peak_reserved_bytes": null,
+          "prefill_seconds": 0.00972883403301239,
+          "ttft_seconds": 0.009735792002175003,
+          "decode_seconds_per_token": 0.003481736018632849,
+          "inference_seconds": 0.02018654200946912,
+          "tokens_per_second": 198.151818083735
+        },
+        {
+          "example": "synthetic-3003",
+          "trial": 0,
+          "prediction": 0,
+          "target": 1,
+          "correct": false,
+          "prompt_tokens": 64,
+          "visual_tokens": 49,
+          "cache_tokens": 67,
+          "generated_tokens": 4,
+          "storage": {
+            "allocation": 24,
+            "modality": 0,
+            "payload": 8576,
+            "scale": 2144,
+            "zero_point": 536
+          },
+          "cache_bytes": 11280,
+          "metadata_bytes": 2704,
+          "dense_theoretical_bytes": 68608,
+          "compression_ratio": 6.082269503546099,
+          "effective_bits": 5.2611940298507465,
+          "budget_satisfied_measured": false,
+          "gpu_model_and_input_baseline_allocated_bytes": null,
+          "gpu_peak_allocated_bytes": null,
+          "gpu_peak_reserved_bytes": null,
+          "prefill_seconds": 0.006330750009510666,
+          "ttft_seconds": 0.006336833001114428,
+          "decode_seconds_per_token": 0.0027853750119296214,
+          "inference_seconds": 0.014697458012960851,
+          "tokens_per_second": 272.1559059037711
+        },
+        {
+          "example": "synthetic-3003",
+          "trial": 1,
+          "prediction": 0,
+          "target": 1,
+          "correct": false,
+          "prompt_tokens": 64,
+          "visual_tokens": 49,
+          "cache_tokens": 67,
+          "generated_tokens": 4,
+          "storage": {
+            "allocation": 24,
+            "modality": 0,
+            "payload": 8576,
+            "scale": 2144,
+            "zero_point": 536
+          },
+          "cache_bytes": 11280,
+          "metadata_bytes": 2704,
+          "dense_theoretical_bytes": 68608,
+          "compression_ratio": 6.082269503546099,
+          "effective_bits": 5.2611940298507465,
+          "budget_satisfied_measured": false,
+          "gpu_model_and_input_baseline_allocated_bytes": null,
+          "gpu_peak_allocated_bytes": null,
+          "gpu_peak_reserved_bytes": null,
+          "prefill_seconds": 0.006188458995893598,
+          "ttft_seconds": 0.006194791989400983,
+          "decode_seconds_per_token": 0.0025486943195573986,
+          "inference_seconds": 0.013845584006048739,
+          "tokens_per_second": 288.90077863472675
+        }
+      ],
+      "allocation_budget": {}
+    },
+    "int4": {
+      "layout": {
+        "layers": 2,
+        "query_heads": 4,
+        "kv_heads": 2,
+        "head_dim": 32,
+        "element_bytes": 4
+      },
+      "mode": "synthetic_random_weight",
+      "samples": 4,
+      "policy": [
+        [
+          [
+            [
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4
+            ]
+          ],
+          [
+            [
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4
+            ]
+          ],
+          [
+            [
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4
+            ]
+          ]
+        ]
+      ],
+      "trials": [
+        {
+          "example": "synthetic-3000",
+          "trial": 0,
+          "prediction": 1,
+          "target": 0,
+          "correct": false,
+          "prompt_tokens": 64,
+          "visual_tokens": 49,
+          "cache_tokens": 67,
+          "generated_tokens": 4,
+          "storage": {
+            "allocation": 24,
+            "modality": 0,
+            "payload": 17152,
+            "scale": 2144,
+            "zero_point": 536
+          },
+          "cache_bytes": 19856,
+          "metadata_bytes": 2704,
+          "dense_theoretical_bytes": 68608,
+          "compression_ratio": 3.4552780016116036,
+          "effective_bits": 9.261194029850746,
+          "budget_satisfied_measured": false,
+          "gpu_model_and_input_baseline_allocated_bytes": null,
+          "gpu_peak_allocated_bytes": null,
+          "gpu_peak_reserved_bytes": null,
+          "prefill_seconds": 0.007904917001724243,
+          "ttft_seconds": 0.007910582993645221,
+          "decode_seconds_per_token": 0.003561847668606788,
+          "inference_seconds": 0.018600457988213748,
+          "tokens_per_second": 215.04846829764168
+        },
+        {
+          "example": "synthetic-3000",
+          "trial": 1,
+          "prediction": 1,
+          "target": 0,
+          "correct": false,
+          "prompt_tokens": 64,
+          "visual_tokens": 49,
+          "cache_tokens": 67,
+          "generated_tokens": 4,
+          "storage": {
+            "allocation": 24,
+            "modality": 0,
+            "payload": 17152,
+            "scale": 2144,
+            "zero_point": 536
+          },
+          "cache_bytes": 19856,
+          "metadata_bytes": 2704,
+          "dense_theoretical_bytes": 68608,
+          "compression_ratio": 3.4552780016116036,
+          "effective_bits": 9.261194029850746,
+          "budget_satisfied_measured": false,
+          "gpu_model_and_input_baseline_allocated_bytes": null,
+          "gpu_peak_allocated_bytes": null,
+          "gpu_peak_reserved_bytes": null,
+          "prefill_seconds": 0.006591500015929341,
+          "ttft_seconds": 0.006597250001505017,
+          "decode_seconds_per_token": 0.002733319667944064,
+          "inference_seconds": 0.014801541983615607,
+          "tokens_per_second": 270.24211426267294
+        },
+        {
+          "example": "synthetic-3001",
+          "trial": 0,
+          "prediction": 0,
+          "target": 1,
+          "correct": false,
+          "prompt_tokens": 64,
+          "visual_tokens": 49,
+          "cache_tokens": 67,
+          "generated_tokens": 4,
+          "storage": {
+            "allocation": 24,
+            "modality": 0,
+            "payload": 17152,
+            "scale": 2144,
+            "zero_point": 536
+          },
+          "cache_bytes": 19856,
+          "metadata_bytes": 2704,
+          "dense_theoretical_bytes": 68608,
+          "compression_ratio": 3.4552780016116036,
+          "effective_bits": 9.261194029850746,
+          "budget_satisfied_measured": false,
+          "gpu_model_and_input_baseline_allocated_bytes": null,
+          "gpu_peak_allocated_bytes": null,
+          "gpu_peak_reserved_bytes": null,
+          "prefill_seconds": 0.004697791999205947,
+          "ttft_seconds": 0.004702417005319148,
+          "decode_seconds_per_token": 0.0021422499946008124,
+          "inference_seconds": 0.011133166961371899,
+          "tokens_per_second": 359.28680616023877
+        },
+        {
+          "example": "synthetic-3001",
+          "trial": 1,
+          "prediction": 0,
+          "target": 1,
+          "correct": false,
+          "prompt_tokens": 64,
+          "visual_tokens": 49,
+          "cache_tokens": 67,
+          "generated_tokens": 4,
+          "storage": {
+            "allocation": 24,
+            "modality": 0,
+            "payload": 17152,
+            "scale": 2144,
+            "zero_point": 536
+          },
+          "cache_bytes": 19856,
+          "metadata_bytes": 2704,
+          "dense_theoretical_bytes": 68608,
+          "compression_ratio": 3.4552780016116036,
+          "effective_bits": 9.261194029850746,
+          "budget_satisfied_measured": false,
+          "gpu_model_and_input_baseline_allocated_bytes": null,
+          "gpu_peak_allocated_bytes": null,
+          "gpu_peak_reserved_bytes": null,
+          "prefill_seconds": 0.004756874986924231,
+          "ttft_seconds": 0.0047612079652026296,
+          "decode_seconds_per_token": 0.0020722776340941587,
+          "inference_seconds": 0.010981708008330315,
+          "tokens_per_second": 364.2420648013723
+        },
+        {
+          "example": "synthetic-3002",
+          "trial": 0,
+          "prediction": 1,
+          "target": 0,
+          "correct": false,
+          "prompt_tokens": 64,
+          "visual_tokens": 49,
+          "cache_tokens": 67,
+          "generated_tokens": 4,
+          "storage": {
+            "allocation": 24,
+            "modality": 0,
+            "payload": 17152,
+            "scale": 2144,
+            "zero_point": 536
+          },
+          "cache_bytes": 19856,
+          "metadata_bytes": 2704,
+          "dense_theoretical_bytes": 68608,
+          "compression_ratio": 3.4552780016116036,
+          "effective_bits": 9.261194029850746,
+          "budget_satisfied_measured": false,
+          "gpu_model_and_input_baseline_allocated_bytes": null,
+          "gpu_peak_allocated_bytes": null,
+          "gpu_peak_reserved_bytes": null,
+          "prefill_seconds": 0.005019083037041128,
+          "ttft_seconds": 0.005023542034905404,
+          "decode_seconds_per_token": 0.002135083661414683,
+          "inference_seconds": 0.011432833038270473,
+          "tokens_per_second": 349.8695368514809
+        },
+        {
+          "example": "synthetic-3002",
+          "trial": 1,
+          "prediction": 1,
+          "target": 0,
+          "correct": false,
+          "prompt_tokens": 64,
+          "visual_tokens": 49,
+          "cache_tokens": 67,
+          "generated_tokens": 4,
+          "storage": {
+            "allocation": 24,
+            "modality": 0,
+            "payload": 17152,
+            "scale": 2144,
+            "zero_point": 536
+          },
+          "cache_bytes": 19856,
+          "metadata_bytes": 2704,
+          "dense_theoretical_bytes": 68608,
+          "compression_ratio": 3.4552780016116036,
+          "effective_bits": 9.261194029850746,
+          "budget_satisfied_measured": false,
+          "gpu_model_and_input_baseline_allocated_bytes": null,
+          "gpu_peak_allocated_bytes": null,
+          "gpu_peak_reserved_bytes": null,
+          "prefill_seconds": 0.004250166995916516,
+          "ttft_seconds": 0.004254833038430661,
+          "decode_seconds_per_token": 0.002101888647302985,
+          "inference_seconds": 0.010564625030383468,
+          "tokens_per_second": 378.6220512792597
+        },
+        {
+          "example": "synthetic-3003",
+          "trial": 0,
+          "prediction": 0,
+          "target": 1,
+          "correct": false,
+          "prompt_tokens": 64,
+          "visual_tokens": 49,
+          "cache_tokens": 67,
+          "generated_tokens": 4,
+          "storage": {
+            "allocation": 24,
+            "modality": 0,
+            "payload": 17152,
+            "scale": 2144,
+            "zero_point": 536
+          },
+          "cache_bytes": 19856,
+          "metadata_bytes": 2704,
+          "dense_theoretical_bytes": 68608,
+          "compression_ratio": 3.4552780016116036,
+          "effective_bits": 9.261194029850746,
+          "budget_satisfied_measured": false,
+          "gpu_model_and_input_baseline_allocated_bytes": null,
+          "gpu_peak_allocated_bytes": null,
+          "gpu_peak_reserved_bytes": null,
+          "prefill_seconds": 0.004468875005841255,
+          "ttft_seconds": 0.0044730830122716725,
+          "decode_seconds_per_token": 0.00234794399390618,
+          "inference_seconds": 0.011520875035785139,
+          "tokens_per_second": 347.1958499311509
+        },
+        {
+          "example": "synthetic-3003",
+          "trial": 1,
+          "prediction": 0,
+          "target": 1,
+          "correct": false,
+          "prompt_tokens": 64,
+          "visual_tokens": 49,
+          "cache_tokens": 67,
+          "generated_tokens": 4,
+          "storage": {
+            "allocation": 24,
+            "modality": 0,
+            "payload": 17152,
+            "scale": 2144,
+            "zero_point": 536
+          },
+          "cache_bytes": 19856,
+          "metadata_bytes": 2704,
+          "dense_theoretical_bytes": 68608,
+          "compression_ratio": 3.4552780016116036,
+          "effective_bits": 9.261194029850746,
+          "budget_satisfied_measured": false,
+          "gpu_model_and_input_baseline_allocated_bytes": null,
+          "gpu_peak_allocated_bytes": null,
+          "gpu_peak_reserved_bytes": null,
+          "prefill_seconds": 0.00432683399412781,
+          "ttft_seconds": 0.004367916961200535,
+          "decode_seconds_per_token": 0.0021790696579652527,
+          "inference_seconds": 0.010908750002272427,
+          "tokens_per_second": 366.67812528170055
+        }
+      ],
+      "allocation_budget": {}
+    }
+  },
+  "summary": [
+    {
+      "strategy": "dense",
+      "examples": 4,
+      "trials": 8,
+      "accuracy": 0.0,
+      "cache_bytes": 68608,
+      "metadata_bytes": 0,
+      "effective_bits": 32.0,
+      "compression_ratio": 1.0,
+      "prefill_seconds": 0.0034827500057872385,
+      "ttft_seconds": 0.003490250004688278,
+      "decode_seconds_per_token": 0.0017370211717206985,
+      "tokens_per_second": 456.4665285358617,
+      "inference_seconds": 0.008764541998971254,
+      "gpu_peak_allocated_bytes": null,
+      "gpu_peak_reserved_bytes": null,
+      "absolute_accuracy_degradation": 0.0,
+      "relative_accuracy_degradation": null
+    },
+    {
+      "strategy": "int2",
+      "examples": 4,
+      "trials": 8,
+      "accuracy": 0.0,
+      "cache_bytes": 11280,
+      "metadata_bytes": 2704,
+      "effective_bits": 5.2611940298507465,
+      "compression_ratio": 6.082269503546099,
+      "prefill_seconds": 0.009607687999960035,
+      "ttft_seconds": 0.009615375485736877,
+      "decode_seconds_per_token": 0.0034122013409311576,
+      "tokens_per_second": 197.78832893028243,
+      "inference_seconds": 0.020223708503181115,
+      "gpu_peak_allocated_bytes": null,
+      "gpu_peak_reserved_bytes": null,
+      "absolute_accuracy_degradation": 0.0,
+      "relative_accuracy_degradation": null
+    },
+    {
+      "strategy": "int4",
+      "examples": 4,
+      "trials": 8,
+      "accuracy": 0.0,
+      "cache_bytes": 19856,
+      "metadata_bytes": 2704,
+      "effective_bits": 9.261194029850746,
+      "compression_ratio": 3.4552780016116036,
+      "prefill_seconds": 0.004727333493065089,
+      "ttft_seconds": 0.004731812485260889,
+      "decode_seconds_per_token": 0.0021606598262830326,
+      "tokens_per_second": 354.5781715058598,
+      "inference_seconds": 0.011282999999821186,
+      "gpu_peak_allocated_bytes": null,
+      "gpu_peak_reserved_bytes": null,
+      "absolute_accuracy_degradation": 0.0,
+      "relative_accuracy_degradation": null
+    }
+  ]
+}

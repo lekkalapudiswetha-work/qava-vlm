@@ -149,7 +149,12 @@ def losses(paths, output):
                 marker="o",
                 label=f"{name} · {field.replace('_loss', '')}",
             )
-    axis.set(xlabel="Epoch", ylabel="Answer-token cross-entropy", xticks=steps)
+    axis.set(
+        xlabel="Epoch",
+        ylabel="Answer-token cross-entropy",
+        xticks=steps,
+        title="Tiny Qwen3-VL · synthetic color-choice training",
+    )
     axis.legend()
     save(figure, output, "training-loss")
 

@@ -53,8 +53,15 @@ def forward_loss(model, batch, base, modules):
         regions = batch_regions(batch, base.config)
         for module in modules:
             module.qava_regions = regions
-    inputs = {k: v for k, v in batch.items() if k != "boundaries"}
-    return model(use_cache=False, **inputs).loss
+    inputs = {k: v for k, v in batch.items() if k not in {"boundaries", "labels"}}
+    # Qwen shifts labels by one token. Only the preceding prompt positions
+    # contribute to the option-token objective, so project those positions.
+    boundaries = batch["boundaries"]
+    rows = torch.arange(boundaries.numel(), device=boundaries.device)
+    positions, indices = torch.unique(boundaries - 1, sorted=True, return_inverse=True)
+    output = model(use_cache=False, logits_to_keep=positions, **inputs)
+    scores = output.logits[rows, indices].float()
+    return torch.nn.functional.cross_entropy(scores, batch["labels"][rows, boundaries])
 
 
 def train(

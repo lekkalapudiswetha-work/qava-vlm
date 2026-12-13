@@ -73,6 +73,8 @@ def test_qat_changes_forward_and_reaches_lora_kv_weights():
     batch = Encoder(CFG).training_batch(list(samples(CFG, "train", 2)))
     assert (batch["labels"] != -100).sum() == 2
     native = forward_loss(model, batch, base, [])
+    inputs = {k: v for k, v in batch.items() if k != "boundaries"}
+    torch.testing.assert_close(native, model(use_cache=False, **inputs).loss)
     modules = install_qat(base, uniform(2, 2, 2), (32, 32), (False, False))
     compressed = forward_loss(model, batch, base, modules)
     assert not torch.isclose(native, compressed)

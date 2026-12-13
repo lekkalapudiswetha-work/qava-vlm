@@ -20,6 +20,9 @@ dependencies = [
     "pyyaml==6.0.3",
 ]
 
+[project.optional-dependencies]
+comparison = ["optimum-quanto==0.2.7", "setuptools==80.9.0"]
+
 [project.scripts]
 qava = "qava.cli:main"
 

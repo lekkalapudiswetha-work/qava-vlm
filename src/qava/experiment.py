@@ -10,6 +10,7 @@ from .allocation import Calibration, Policy, allocate, uniform
 from .cache import PackedCache, dense_storage, observer_cache, token_regions
 from .data import Encoder, samples
 from .model import layout_for
+from .quanto import make_quanto, quanto_storage
 
 
 def quant_settings(config):
@@ -160,7 +161,16 @@ def make_policy(name, layout, config, calibration=None):
     return policy, metrics
 
 
-def evaluate(model, config, encoder: Encoder, device, policy: Policy, *, dense=False):
+def evaluate(
+    model,
+    config,
+    encoder: Encoder,
+    device,
+    policy: Policy,
+    *,
+    dense=False,
+    quanto_bits=None,
+):
     groups, symmetric = quant_settings(config)
     layout = layout_for(model)
     data = list(samples(config, "test", config.get("eval_examples", 8)))
@@ -175,20 +185,30 @@ def evaluate(model, config, encoder: Encoder, device, policy: Policy, *, dense=F
     def trial(sample, trial_index):
         prompt = to_device(encoder.prompt(sample), device)
         regions = token_regions(prompt["input_ids"], model.config)
-        cache = (
-            DynamicCache()
-            if dense
-            else PackedCache(
+        if quanto_bits is not None:
+            if groups[0] != groups[1] or any(symmetric):
+                raise ValueError("Quanto comparison requires one asymmetric group size")
+            cache = make_quanto(
+                model.config, quanto_bits, groups[0], config.get("residual", 0)
+            )
+        elif dense:
+            cache = DynamicCache()
+        else:
+            cache = PackedCache(
                 policy, groups, symmetric, config.get("residual", 0), regions
             )
-        )
         if device.type == "cuda":
             sync(device)
             allocated = torch.cuda.memory_allocated(device)
             torch.cuda.reset_peak_memory_stats(device)
         first, output, times = decode(model, prompt, cache, tokens)
         predicted = int(first[0, encoder.choices(sample)].argmax().item())
-        size = {"dense": dense_storage(cache)} if dense else cache.storage()
+        if quanto_bits is not None:
+            size = quanto_storage(cache)
+        elif dense:
+            size = {"dense": dense_storage(cache)}
+        else:
+            size = cache.storage()
         length = cache.get_seq_length()
         base = layout.dense_bytes(1, length)
         total = sum(size.values())
@@ -202,11 +222,12 @@ def evaluate(model, config, encoder: Encoder, device, policy: Policy, *, dense=F
             "visual_tokens": int((regions == 1).sum().item()),
             "cache_tokens": length,
             "generated_tokens": output.shape[1],
+            "generated_ids": output[0].tolist(),
             "storage": size,
             "cache_bytes": total,
             "metadata_bytes": sum(
                 size.get(k, 0)
-                for k in ("scale", "zero_point", "allocation", "modality")
+                for k in ("scale", "zero_point", "shift", "allocation", "modality")
             ),
             "dense_theoretical_bytes": base,
             "compression_ratio": base / total,
@@ -235,6 +256,7 @@ def evaluate(model, config, encoder: Encoder, device, policy: Policy, *, dense=F
         "layout": asdict(layout),
         "mode": "synthetic_random_weight" if config.get("tiny") else "scienceqa",
         "samples": len(data),
-        "policy": policy.widths.tolist(),
+        "policy": None if quanto_bits is not None else policy.widths.tolist(),
+        "quanto_bits": quanto_bits,
         "trials": rows,
     }

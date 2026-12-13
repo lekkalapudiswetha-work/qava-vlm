@@ -9,3 +9,9 @@ A preprocessed sample is moved to the target device before measurement. Warmups 
 Persistent cache storage counts live backing tensor storage, including packed padding and metadata. Shape descriptors and Python block bookkeeping are outside tensor-byte totals. Effective bit width is eight times persistent tensor bytes divided by the original cached K/V element count. Accuracy counts each example once regardless of the number of timing repeats.
 
 Benchmark JSON includes trial rows, revisions, split IDs, configuration, allocation budgets, precision tables, calibration errors, and predictions. The plotting script builds CSV summaries, accuracy/memory/throughput figures, calibration and allocation heatmaps, reconstruction errors, context-length measurements, and training loss curves.
+
+## External Transformers / Quanto comparator
+
+Install the pinned comparison extra with `uv sync --locked --extra comparison`. Run with `--strategies dense quanto2 quanto4` to compare against Transformers 4.57.6 backed by Optimum Quanto 0.2.7. The comparator uses axis 0, the configured shared group size, and the upstream residual implementation. The evaluator counts the packed payload, scales, shifts and dense residual from the backend's tensor buffers.
+
+The Transformers cache stores low-bit tensors at prefill but returns the original dense K/V for the prefill attention pass. QAVA-VLM uses the reconstructed packed K/V immediately. Consequently first-token constrained-choice accuracy is a dense-prefill control for Quanto. The autoregressive continuation and decode latency do exercise its compressed cache. Raw runs retain generated token IDs so the continuations can be compared separately.

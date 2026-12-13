@@ -1,6 +1,7 @@
 import argparse
 import json
 import platform
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from statistics import mean, median
 
@@ -9,10 +10,10 @@ import transformers
 import yaml
 from peft import PeftModel
 
-from .allocation import Policy
+from .allocation import Policy, uniform
 from .data import Encoder
 from .experiment import calibrate, evaluate, make_policy
-from .model import DEFAULT_MODEL, layout_for, load_model
+from .model import DEFAULT_MODEL, config_for, layout_for, layout_from_config, load_model
 from .training import distributed_world, train
 
 
@@ -96,16 +97,31 @@ def benchmark(config, model, encoder, device, strategies, adapters, output):
         "experiments": {},
     }
 
-    def run(name, evaluation_model, policy, budget, dense=False):
+    def run(name, evaluation_model, policy, budget, dense=False, quanto_bits=None):
         print(f"Evaluating {name}", flush=True)
         record = evaluate(
-            evaluation_model, config, encoder, device, policy, dense=dense
+            evaluation_model,
+            config,
+            encoder,
+            device,
+            policy,
+            dense=dense,
+            quanto_bits=quanto_bits,
         )
         result["experiments"][name] = {**record, "allocation_budget": budget}
         result["summary"] = summarize(result)
         write_json(output, result)
 
     for strategy in strategies:
+        if strategy in {"quanto2", "quanto4"}:
+            try:
+                result["optimum_quanto"] = version("optimum-quanto")
+            except PackageNotFoundError:
+                raise SystemExit(
+                    "Install the comparison extra with uv sync --locked --extra comparison."
+                ) from None
+            run(strategy, model, None, {}, quanto_bits=int(strategy[-1]))
+            continue
         policy, budget = make_policy(strategy, layout, config, calibration)
         run(strategy, model, policy, budget, dense=strategy == "dense")
 
@@ -178,19 +194,7 @@ def main():
         elif args.scheme == "dense":
             policy = None
         else:
-            if config.get("tiny"):
-                from .model import tiny_model
-
-                model_config = tiny_model().config
-            else:
-                from transformers import AutoConfig
-
-                model_config = AutoConfig.from_pretrained(
-                    config["model"], revision=config.get("model_revision")
-                )
-            from .allocation import uniform
-
-            text = model_config.get_text_config()
+            text = config_for(config).get_text_config()
             policy = uniform(
                 text.num_hidden_layers, text.num_key_value_heads, int(args.scheme[-1])
             )
@@ -199,10 +203,14 @@ def main():
 
     if distributed_world() != 1:
         parser.error("Only training supports torchrun")
-    model = load_model(config, device).eval()
     if args.command == "inspect":
-        print(layout_for(model))
+        layout = layout_from_config(config_for(config), getattr(torch, config["dtype"]))
+        print(layout)
+        print(
+            f"Dense bytes per cached token per sequence: {layout.dense_bytes(1, 1):,}"
+        )
         return
+    model = load_model(config, device).eval()
     encoder = Encoder(config)
     if args.command == "calibrate":
         calibration, ids = calibrate(model, config, encoder, device)

@@ -1,7 +1,7 @@
 """Qwen3-VL integration for the pinned Transformers cache and attention APIs."""
 
 import torch
-from transformers import Qwen3VLConfig, Qwen3VLForConditionalGeneration
+from transformers import AutoConfig, Qwen3VLConfig, Qwen3VLForConditionalGeneration
 from transformers.masking_utils import ALL_MASK_ATTENTION_FUNCTIONS
 from transformers.modeling_utils import ALL_ATTENTION_FUNCTIONS
 from transformers.models.qwen3_vl.modeling_qwen3_vl import eager_attention_forward
@@ -67,9 +67,21 @@ def load_model(config, device):
     ).to(device)
 
 
+def config_for(settings):
+    if settings.get("tiny"):
+        return tiny_model(settings["seed"]).config
+    return AutoConfig.from_pretrained(
+        settings["model"], revision=settings.get("model_revision")
+    )
+
+
 def layout_for(model) -> Layout:
-    text = model.config.get_text_config()
-    element_bytes = next(model.parameters()).element_size()
+    return layout_from_config(model.config, next(model.parameters()).dtype)
+
+
+def layout_from_config(config, dtype) -> Layout:
+    text = config.get_text_config()
+    element_bytes = dtype.itemsize
     return Layout(
         text.num_hidden_layers,
         text.num_attention_heads,

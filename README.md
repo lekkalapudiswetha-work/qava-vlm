@@ -66,8 +66,9 @@ uv run python scripts/run_ablations.py --config configs/cpu.yaml \
 | Random, sensitivity-aware, layer/head and modality-aware precision | Measured in tiny-model experiments |
 | Ordinary and QAT LoRA, adapter checkpoints and resume | Tested in tiny supervised training |
 | Two-process CPU DDP with Accelerate and torchrun | Completed on the tiny model |
-| Pretrained LoRA comparison and larger checkpoints | Pending GPU experiments |
+| Pretrained ordinary versus QAT LoRA and Quanto INT2/INT4 | Measured in a four-example CPU pilot |
+| 4B checkpoint | Configuration verified, inference pending |
 | CUDA peak memory and multi-GPU scaling | Blocked by hardware |
-| Fused low-bit kernels, dynamic precision, distillation, external cache baseline and more datasets | Planned |
+| Fused low-bit kernels, dynamic precision, distillation, more datasets | Planned |
 
-See [measured results](results/README.md), the [evaluation protocol](docs/evaluation.md), and [limitations](docs/limitations.md). [Methodology](docs/methodology.md) · [Architecture](docs/architecture.md) · [Quantization mathematics](docs/quantization-mathematics.md) · [Training](docs/training.md) · [Interview guide](docs/interview-guide.md) · [MIT license](LICENSE)
+See [measured results](results/README.md), the [pretrained CPU follow-up](results/pretrained-cpu-followup.md), the [evaluation protocol](docs/evaluation.md), and [limitations](docs/limitations.md). [Methodology](docs/methodology.md) · [Architecture](docs/architecture.md) · [Quantization mathematics](docs/quantization-mathematics.md) · [Training](docs/training.md) · [Interview guide](docs/interview-guide.md) · [MIT license](LICENSE)

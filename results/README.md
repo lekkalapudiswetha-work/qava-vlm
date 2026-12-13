@@ -24,4 +24,4 @@ Single-process QAT validation loss changed from 3.340 to 2.923 across two epochs
 
 Executed tiny ablations cover group sizes 32, 64, and 128; symmetric and asymmetric quantization; K-only and V-only compression; layer, head, and modality allocation; two budgets; two context lengths; a four-token residual; and the ordinary versus QAT LoRA pipelines. [Ablation raw trials](ablations) · [Tiny raw trials](tiny-cpu.json) · [Context/storage figure](tiny-figures/memory-context.png) · [Training loss](tiny-figures/training-loss.png) · [CPU DDP record](training/tiny-qat-ddp.json)
 
-Full-scale GPU ScienceQA, CUDA peaks, multi-GPU training, larger checkpoints, and the external quantized-cache baseline remain pending.
+The [pretrained CPU follow-up](pretrained-cpu-followup.md) compares 2B ordinary and QAT LoRA plus the Quanto baseline. Full-scale GPU ScienceQA, CUDA peaks, multi-GPU training and larger-checkpoint inference remain pending.

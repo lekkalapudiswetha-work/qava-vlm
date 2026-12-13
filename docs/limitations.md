@@ -5,5 +5,5 @@
 - Byte budgets apply to a configured token and modality profile. Raw trials show actual budget satisfaction. Host object overhead and allocator fragmentation are outside persistent tensor-byte counts.
 - Calibration is static. Reconstruction is a proxy, and greedy allocation is approximate. Small CPU samples cannot establish a population accuracy effect.
 - QAT uses detached statistics and supervised option-token cross-entropy. Distillation and attention-output reconstruction are planned. QAT with a nonzero recent-token window remains unimplemented.
-- Larger pretrained variants, CUDA allocator results, multi-GPU fine-tuning, and a matched HQQ/Quanto comparison remain pending.
+- Larger pretrained variants, CUDA allocator results, and multi-GPU fine-tuning remain pending. The Quanto CPU pilot uses dense prefill. HQQ remains untested.
 - The public adapter covers image-bearing ScienceQA examples. TextVQA, ChartQA, MMMU and MMBench remain future work.

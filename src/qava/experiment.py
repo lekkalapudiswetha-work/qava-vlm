@@ -166,11 +166,13 @@ def evaluate(
     config,
     encoder: Encoder,
     device,
-    policy: Policy,
+    policy: Policy | None,
     *,
-    dense=False,
-    quanto_bits=None,
+    dense: bool = False,
+    quanto_bits: int | None = None,
 ):
+    if policy is None and quanto_bits is None:
+        raise ValueError("QAVA and dense evaluations require a policy")
     groups, symmetric = quant_settings(config)
     layout = layout_for(model)
     data = list(samples(config, "test", config.get("eval_examples", 8)))
